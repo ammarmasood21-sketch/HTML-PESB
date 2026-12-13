@@ -1,0 +1,398 @@
+<!DOCTYPE html> <!-- Tells the browser this is an HTML5 document -->
+<html lang="en"> <!-- Root element; lang helps screen readers and translators -->
+<head>
+  <meta charset="UTF-8"> <!-- Supports all characters/symbols -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Correct scaling on mobile screens -->
+  <title>Student Registration Form</title> <!-- Text shown on the browser tab -->
+
+  <style>
+    /* ---------- 1. RESET ---------- */
+    * {
+      box-sizing: border-box; /* Padding and border are included inside the width of every element */
+      margin: 0;              /* Removes the browser's default outer spacing */
+      padding: 0;             /* Removes the browser's default inner spacing */
+    }
+
+    /* ---------- 2. PAGE ---------- */
+    body {
+      font-family: Arial, Helvetica, sans-serif; /* Font used for all text */
+      font-size: 11px;                           /* Small text size like the original form */
+      background: #ffffff;                       /* White page background */
+      padding: 10px 0 30px;                      /* Space above and below the whole form */
+    }
+
+    /* ---------- 3. TITLE ---------- */
+    h1 {
+      text-align: center;      /* Puts the title in the middle */
+      font-size: 20px;         /* Title size */
+      color: #5b4fc7;          /* Purple-blue title colour */
+      text-decoration: underline; /* Underline like the original */
+      margin-bottom: 25px;     /* Gap between title and the form box */
+    }
+
+    /* ---------- 4. MAIN DIV (the purple box that holds everything) ---------- */
+    .main {
+      width: 100%;             /* Takes full width on small screens... */
+      max-width: 523px;        /* ...but never wider than 523px on large screens */
+      margin: 0 auto;          /* Centers the box horizontally */
+      background: #6a5acd;     /* Slate-blue background */
+      border: 1px solid #000;  /* Thin black border */
+      padding: 8px 8px 8px 8px;/* Inner space between border and content */
+      color: #fff;             /* All text inside is white */
+    }
+
+    /* ---------- 5. ONE ROW = LABEL + FIELD ---------- */
+    .row {
+      display: flex;           /* Places label and field side by side */
+      align-items: center;     /* Vertically centers label with its field */
+      min-height: 31px;        /* Equal height for each row so spacing is even */
+    }
+    .row.top {
+      align-items: flex-start; /* For tall rows (address, hobbies...) label sticks to the top */
+      padding-top: 6px;        /* Small nudge so label lines up with first line of field */
+    }
+    .row label,
+    .row .label {
+      width: 91px;             /* Fixed label column so all fields start at the same x position */
+      flex-shrink: 0;          /* Label never gets squeezed smaller */
+      text-transform: uppercase; /* LABELS IN CAPITAL LETTERS like the original */
+    }
+
+    /* ---------- 6. INPUT BOXES ---------- */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+      width: 107px;            /* Width of the small white boxes */
+      height: 18px;            /* Height of the small white boxes */
+      border: 1px solid #ccc;  /* Light grey border */
+      font-size: 11px;         /* Text typed inside matches the page */
+      padding: 0 3px;          /* Small space so typed text does not touch the edge */
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus {
+      outline: 2px solid #fff; /* White outline shows which box you are typing in */
+    }
+
+    .hint {
+      margin-left: 3px;        /* Space between a box and its hint text */
+    }
+
+    /* ---------- 7. DATE OF BIRTH DROPDOWNS ---------- */
+    select {
+      font-size: 11px;         /* Same small text as the form */
+      height: 18px;            /* Same height as the input boxes */
+      margin-right: 1px;       /* Tiny gap between the three dropdowns */
+    }
+
+    .country-select {
+      width: 107px;            /* Same width as the text boxes so it lines up */
+    }
+
+    /* ---------- 8. TEXTAREA (address) ---------- */
+    textarea {
+      width: 200px;            /* Box width */
+      height: 52px;            /* Box height */
+      border: 1px solid #ccc;  /* Light grey border */
+      font-family: inherit;    /* Uses the same font as the page */
+    }
+
+    /* ---------- 9. RADIO + CHECKBOX GROUPS ---------- */
+    .options label {
+      width: auto;             /* Cancels the fixed label width used for the left column */
+      text-transform: none;    /* Option names (Male, Drawing...) keep normal case */
+      margin-right: 3px;       /* Gap between each option */
+    }
+    .options input {
+      vertical-align: middle;  /* Keeps the circle/square level with the text */
+      margin: 0 6px 0 2px;     /* Space around radio buttons and checkboxes */
+    }
+
+    /* ---------- 10. QUALIFICATION TABLE ---------- */
+    .qual {
+      table-layout: fixed;     /* Column widths come from <col> tags, so boxes can never push the table wider */
+      width: 414px;            /* Total table width = 30 + 59 + 108 + 108 + 109 */
+      border-collapse: collapse; /* Removes default gaps so the width stays exact */
+    }
+    .qual td,
+    .qual th {
+      padding: 1px;            /* Small even gap around every box (replaces border-spacing) */
+    }
+    .qual th {
+      font-weight: bold;       /* Column headings are bold */
+      text-align: center;      /* Headings centred over their boxes */
+    }
+    .qual th:first-child,
+    .qual td:first-child,
+    .qual th:nth-child(2),
+    .qual td:nth-child(2) {
+      text-align: left;        /* "Sl.No." and "Examination" columns stay left-aligned */
+    }
+    .qual input[type="text"] {
+      width: 100%;             /* Each box fills exactly its own column, so nothing sticks out */
+      height: 18px;            /* Same height as the other boxes */
+    }
+    .qual .note td {
+      text-align: center;      /* Centers "(10 char max)" and "(upto 2 decimal)" */
+    }
+
+    /* ---------- 11. BUTTONS ---------- */
+    .buttons {
+      text-align: center;      /* Puts Submit and Reset in the middle */
+      margin-top: 8px;         /* Space above the buttons */
+    }
+    button {
+      font-size: 11px;         /* Small button text */
+      padding: 1px 6px;        /* Inner space of the button */
+      background: #efefef;     /* Light grey button */
+      color: #000;             /* Black text on the button */
+      border: 1px solid #767676; /* Grey border */
+      border-radius: 2px;      /* Slightly rounded corners */
+      cursor: pointer;         /* Hand cursor when hovering */
+      transition: background 0.2s, color 0.2s; /* Smooth colour change on hover */
+    }
+    button:hover {
+      background: #3b2fa0;     /* Dark purple when mouse is over the button */
+      color: #fff;             /* White text on hover so it stays readable */
+      border-color: #fff;      /* White border on hover */
+    }
+    button:active {
+      transform: scale(0.95);  /* Button "presses in" while clicked */
+    }
+  </style>
+</head>
+
+<body>
+  <h1>STUDENT REGISTRATION FORM</h1> <!-- Page heading -->
+
+  <div class="main"> <!-- MAIN DIV: the purple container that holds the whole form -->
+    <form action="#" method="post"> <!-- Form wrapper; "#" means no server yet -->
+
+      <!-- First name -->
+      <div class="row">
+        <label for="fname">First Name</label> <!-- Label linked to the input by "for" -->
+        <input type="text" id="fname" name="fname" maxlength="30" pattern="[A-Za-z]+"> <!-- Max 30 letters, only a-z / A-Z -->
+        <span class="hint">(max 30 characters a-z and A-Z)</span> <!-- Helper text -->
+      </div>
+
+      <!-- Last name -->
+      <div class="row">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" name="lname" maxlength="30" pattern="[A-Za-z]+">
+        <span class="hint">(max 30 characters a-z and A-Z)</span>
+      </div>
+
+      <!-- Date of birth -->
+      <div class="row">
+        <label for="day">Date of Birth</label>
+        <div> <!-- Groups the three dropdowns together -->
+          <select id="day" name="day"> <!-- Day dropdown -->
+            <option>Day:</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+            <option>9</option><option>10</option><option>11</option><option>12</option>
+            <option>13</option><option>14</option><option>15</option><option>16</option>
+            <option>17</option><option>18</option><option>19</option><option>20</option>
+            <option>21</option><option>22</option><option>23</option><option>24</option>
+            <option>25</option><option>26</option><option>27</option><option>28</option>
+            <option>29</option><option>30</option><option>31</option>
+          </select>
+          <select id="month" name="month" aria-label="Month"> <!-- Month dropdown -->
+            <option>Month:</option>
+            <option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option>
+            <option>May</option><option>Jun</option><option>Jul</option><option>Aug</option>
+            <option>Sep</option><option>Oct</option><option>Nov</option><option>Dec</option>
+          </select>
+          <select id="year" name="year" aria-label="Year"> <!-- Year dropdown -->
+            <option>Year:</option>
+            <option>2010</option><option>2009</option><option>2008</option><option>2007</option>
+            <option>2006</option><option>2005</option><option>2004</option><option>2003</option>
+            <option>2002</option><option>2001</option><option>2000</option><option>1999</option>
+            <option>1998</option><option>1997</option><option>1996</option><option>1995</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="row">
+        <label for="email">Email ID</label>
+        <input type="email" id="email" name="email"> <!-- Browser checks email format -->
+      </div>
+
+      <!-- Mobile number -->
+      <div class="row">
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile" name="mobile" maxlength="10" pattern="[0-9]{10}"> <!-- Exactly 10 digits -->
+        <span class="hint">(10 digit number)</span>
+      </div>
+
+      <!-- Gender -->
+      <div class="row">
+        <span class="label">Gender</span> <!-- Plain label (a group, so no "for") -->
+        <div class="options">
+          <label>Male <input type="radio" name="gender" value="male"></label> <!-- Same name = only one can be chosen -->
+          <label>Female <input type="radio" name="gender" value="female"></label>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="row top">
+        <label for="address">Address</label>
+        <textarea id="address" name="address"></textarea> <!-- Multi-line text box -->
+      </div>
+
+      <!-- City -->
+      <div class="row">
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" maxlength="30" pattern="[A-Za-z ]+">
+        <span class="hint">(max 30 characters a-z and A-Z)</span>
+      </div>
+
+      <!-- Pin code -->
+      <div class="row">
+        <label for="pin">Pin Code</label>
+        <input type="text" id="pin" name="pin" maxlength="6" pattern="[0-9]{6}"> <!-- Exactly 6 digits -->
+        <span class="hint">(6 digit number)</span>
+      </div>
+
+      <!-- State -->
+      <div class="row">
+        <label for="state">State</label>
+        <input type="text" id="state" name="state" maxlength="30" pattern="[A-Za-z ]+">
+        <span class="hint">(max 30 characters a-z and A-Z)</span>
+      </div>
+
+      <!-- Country -->
+      <div class="row">
+        <label for="country">Country</label>
+        <select id="country" name="country" class="country-select"> <!-- Dropdown list of countries -->
+          <option value="Pakistan" selected>Pakistan</option> <!-- "selected" makes Pakistan the default -->
+          <option value="United Kingdom">United Kingdom</option>
+          <option value="United States">United States</option>
+          <option value="Canada">Canada</option>
+          <option value="Australia">Australia</option>
+          <!-- European countries -->
+          <option value="Albania">Albania</option>
+          <option value="Austria">Austria</option>
+          <option value="Belarus">Belarus</option>
+          <option value="Belgium">Belgium</option>
+          <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+          <option value="Bulgaria">Bulgaria</option>
+          <option value="Croatia">Croatia</option>
+          <option value="Cyprus">Cyprus</option>
+          <option value="Czech Republic">Czech Republic</option>
+          <option value="Denmark">Denmark</option>
+          <option value="Estonia">Estonia</option>
+          <option value="Finland">Finland</option>
+          <option value="France">France</option>
+          <option value="Germany">Germany</option>
+          <option value="Greece">Greece</option>
+          <option value="Hungary">Hungary</option>
+          <option value="Iceland">Iceland</option>
+          <option value="Ireland">Ireland</option>
+          <option value="Italy">Italy</option>
+          <option value="Latvia">Latvia</option>
+          <option value="Lithuania">Lithuania</option>
+          <option value="Luxembourg">Luxembourg</option>
+          <option value="Malta">Malta</option>
+          <option value="Moldova">Moldova</option>
+          <option value="Montenegro">Montenegro</option>
+          <option value="Netherlands">Netherlands</option>
+          <option value="North Macedonia">North Macedonia</option>
+          <option value="Norway">Norway</option>
+          <option value="Poland">Poland</option>
+          <option value="Portugal">Portugal</option>
+          <option value="Romania">Romania</option>
+          <option value="Serbia">Serbia</option>
+          <option value="Slovakia">Slovakia</option>
+          <option value="Slovenia">Slovenia</option>
+          <option value="Spain">Spain</option>
+          <option value="Sweden">Sweden</option>
+          <option value="Switzerland">Switzerland</option>
+          <option value="Ukraine">Ukraine</option>
+        </select>
+      </div>
+
+      <!-- Hobbies -->
+      <div class="row top">
+        <span class="label">Hobbies</span>
+        <div class="options">
+          <label>Drawing <input type="checkbox" name="hobby" value="drawing"></label> <!-- Checkboxes allow many choices -->
+          <label>Singing <input type="checkbox" name="hobby" value="singing"></label>
+          <label>Dancing <input type="checkbox" name="hobby" value="dancing"></label>
+          <label>Sketching <input type="checkbox" name="hobby" value="sketching"></label>
+          <br> <!-- Moves "Others" to the next line -->
+          <label>Others <input type="checkbox" name="hobby" value="others"></label>
+          <input type="text" name="other_hobby" aria-label="Other hobby"> <!-- Text box for a custom hobby -->
+        </div>
+      </div>
+
+      <!-- Qualification table -->
+      <div class="row top" style="margin-top:14px;"> <!-- Extra space above this section -->
+        <span class="label">Qualification</span>
+        <table class="qual">
+          <colgroup> <!-- Fixed width for each column -->
+            <col style="width:30px"> <!-- Sl.No. -->
+            <col style="width:59px"> <!-- Examination -->
+            <col style="width:108px"> <!-- Board -->
+            <col style="width:108px"> <!-- Percentage -->
+            <col style="width:109px"> <!-- Year of Passing -->
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Sl.No.</th><th>Examination</th><th>Board</th><th>Percentage</th><th>Year of Passing</th> <!-- Column headings -->
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td><td>Class X</td>
+              <td><input type="text" name="board1" maxlength="10"></td>
+              <td><input type="text" name="percent1"></td>
+              <td><input type="text" name="year1"></td>
+            </tr>
+            <tr>
+              <td>2</td><td>Class XII</td>
+              <td><input type="text" name="board2" maxlength="10"></td>
+              <td><input type="text" name="percent2"></td>
+              <td><input type="text" name="year2"></td>
+            </tr>
+            <tr>
+              <td>3</td><td>Graduation</td>
+              <td><input type="text" name="board3" maxlength="10"></td>
+              <td><input type="text" name="percent3"></td>
+              <td><input type="text" name="year3"></td>
+            </tr>
+            <tr>
+              <td>4</td><td>Masters</td>
+              <td><input type="text" name="board4" maxlength="10"></td>
+              <td><input type="text" name="percent4"></td>
+              <td><input type="text" name="year4"></td>
+            </tr>
+            <tr class="note"> <!-- Small notes under the columns -->
+              <td></td><td></td><td>(10 char max)</td><td>(upto 2 decimal)</td><td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Courses applied for -->
+      <div class="row top" style="margin-top:6px;">
+        <span class="label">Courses Applied For</span>
+        <div class="options">
+          <label>BCA <input type="radio" name="course" value="bca"></label>
+          <label>B.Com <input type="radio" name="course" value="bcom"></label>
+          <label>B.Sc <input type="radio" name="course" value="bsc"></label>
+          <label>B.A <input type="radio" name="course" value="ba"></label>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="buttons">
+        <button type="submit">Submit</button> <!-- Sends the form -->
+        <button type="reset">Reset</button>   <!-- Clears all fields -->
+      </div>
+
+    </form>
+  </div>
+</body>
+</html>
